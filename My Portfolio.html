@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavya H V – Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#7F77DD;--teal:#1D9E75;--coral:#D85A30;--pink:#D4537E;
+  --amber:#EF9F27;--blue:#378ADD;--green:#639922;
+  --bg:#0D0D1A;--card:#13132A;--border:rgba(127,119,221,0.18);
+  --text:#F0EFFE;--muted:#9993CC;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2.5rem;background:rgba(13,13,26,0.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,var(--purple),var(--pink),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:7rem 2.5rem 4rem;max-width:1100px;margin:0 auto;position:relative}
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2}
+.o1{width:420px;height:420px;background:var(--purple);top:-80px;right:-80px;animation:fl 9s ease-in-out infinite}
+.o2{width:300px;height:300px;background:var(--teal);bottom:60px;left:-60px;animation:fl 11s ease-in-out infinite 3s}
+.o3{width:220px;height:220px;background:var(--coral);top:55%;left:42%;animation:fl 8s ease-in-out infinite 5s}
+@keyframes fl{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.06)}}
+
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(127,119,221,0.13);border:1px solid rgba(127,119,221,0.28);border-radius:999px;padding:5px 14px;font-size:.78rem;color:#AFA9EC;margin-bottom:1.4rem;width:fit-content;position:relative;z-index:1}
+.dot{width:7px;height:7px;background:var(--teal);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-name{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,6vw,5rem);line-height:1.05;margin-bottom:.9rem;position:relative;z-index:1}
+.g{background:linear-gradient(135deg,var(--purple) 0%,var(--pink) 45%,var(--amber) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-title{font-size:1rem;color:var(--purple);font-weight:500;letter-spacing:.06em;margin-bottom:1rem;position:relative;z-index:1}
+.hero-sub{font-size:1rem;color:var(--muted);max-width:580px;line-height:1.75;margin-bottom:2.2rem;position:relative;z-index:1}
+.btns{display:flex;gap:.9rem;flex-wrap:wrap;position:relative;z-index:1}
+.bp{padding:.72rem 1.6rem;border-radius:999px;font-weight:500;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;border:none;cursor:pointer;font-size:.9rem;font-family:'DM Sans',sans-serif;transition:transform .2s,opacity .2s}
+.bp:hover{transform:translateY(-2px);opacity:.88}
+.bo{padding:.72rem 1.6rem;border-radius:999px;font-weight:500;background:transparent;border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:.9rem;font-family:'DM Sans',sans-serif;transition:border-color .2s,background .2s}
+.bo:hover{border-color:var(--purple);background:rgba(127,119,221,.07)}
+.hero-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.8rem;position:relative;z-index:1}
+.chip{font-size:.72rem;padding:4px 12px;border-radius:999px;border:1px solid;font-weight:500}
+
+/* SECTIONS */
+section{padding:5rem 2.5rem;max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.sl{font-size:.75rem;font-weight:500;letter-spacing:.12em;color:var(--purple);text-transform:uppercase;margin-bottom:.4rem}
+.st{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:.8rem}
+.sd{color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:2.8rem;font-size:.95rem}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.avatar-box{border-radius:24px;background:linear-gradient(135deg,#1a183a,#271a3a);border:1px solid var(--border);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center}
+.av-circle{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--purple),var(--coral));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:#fff}
+.av-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.15rem}
+.av-title{font-size:.82rem;color:var(--muted);line-height:1.5}
+.av-contact{display:flex;flex-direction:column;gap:.4rem;margin-top:.5rem;width:100%}
+.av-row{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:center}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center}
+.snum{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--teal),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.slbl{font-size:.75rem;color:var(--muted);margin-top:2px}
+.about-text{color:var(--muted);line-height:1.8;font-size:.92rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+.sk-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:1.4rem;transition:border-color .2s,transform .2s}
+.sk-card:hover{border-color:rgba(127,119,221,.42);transform:translateY(-4px)}
+.sk-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.9rem}
+.sk-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:.65rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(127,119,221,.11);color:#AFA9EC;border:1px solid rgba(127,119,221,.2)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.3rem}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .25s,border-color .25s;cursor:default}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(127,119,221,.4)}
+.pthumb{height:120px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.pbody{padding:1.25rem}
+.ptitle{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.35rem}
+.pdomain{font-size:.72rem;color:var(--purple);font-weight:500;margin-bottom:.5rem;letter-spacing:.05em}
+.pdesc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:.9rem}
+.ptags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-size:.7rem;padding:3px 9px;border-radius:999px;font-weight:500}
+
+/* EXPERIENCE */
+.timeline{position:relative;padding-left:1.8rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--purple),var(--teal),transparent)}
+.tl-item{position:relative;margin-bottom:2.2rem}
+.tl-dot{position:absolute;left:-2.2rem;top:.3rem;width:11px;height:11px;border-radius:50%;border:2px solid var(--purple);background:var(--bg)}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.3rem;transition:border-color .2s}
+.tl-card:hover{border-color:rgba(127,119,221,.4)}
+.tl-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.3rem;flex-wrap:wrap;gap:.5rem}
+.tl-role{font-family:'Syne',sans-serif;font-weight:700;font-size:.98rem}
+.tl-period{font-size:.75rem;color:var(--purple);background:rgba(127,119,221,.12);padding:3px 10px;border-radius:999px}
+.tl-org{font-size:.85rem;color:var(--teal);margin-bottom:.5rem}
+.tl-desc{font-size:.82rem;color:var(--muted);line-height:1.65}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cert{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem;display:flex;gap:.9rem;align-items:flex-start;transition:border-color .2s,transform .2s}
+.cert:hover{border-color:rgba(127,119,221,.4);transform:translateY(-3px)}
+.cert-icon{font-size:1.5rem;flex-shrink:0}
+.cert-name{font-size:.85rem;font-weight:500;margin-bottom:2px}
+.cert-org{font-size:.75rem;color:var(--muted)}
+
+/* CONTACT */
+.cbox{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:2.5rem;max-width:680px;margin:0 auto;position:relative;overflow:hidden}
+.cglow{position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(127,119,221,.18) 0%,transparent 70%);pointer-events:none}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:.9rem}
+.fg label{font-size:.78rem;color:var(--muted);font-weight:500}
+.fg input,.fg textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.fg input:focus,.fg textarea:focus{border-color:var(--purple)}
+.fg textarea{resize:vertical;min-height:110px}
+.socials{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+.sbtn{display:flex;align-items:center;gap:7px;padding:.55rem 1rem;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:.78rem;text-decoration:none;transition:border-color .2s,color .2s;cursor:pointer;background:transparent;font-family:'DM Sans',sans-serif}
+.sbtn:hover{border-color:var(--purple);color:var(--text)}
+
+footer{text-align:center;padding:2rem;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border)}
+
+@media(max-width:700px){
+  nav{padding:.9rem 1rem}
+  .nav-links{gap:.9rem}
+  section{padding:3.5rem 1.2rem}
+  .about-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .tl-hd{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav>
+  <div class="logo">Kavya H V</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="badge"><span class="dot"></span> Open to opportunities · Bengaluru, India</div>
+  <h1 class="hero-name">Hi, I'm <span class="g">Kavya H V</span></h1>
+  <div class="hero-title">MCA Student · Data Analytics · AI/ML</div>
+  <p class="hero-sub">A passionate data enthusiast turning complex datasets into intelligent, actionable insights. I build ML models, BI dashboards, and AI-powered solutions that drive real-world impact.</p>
+  <div class="btns">
+    <button class="bp" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Projects</button>
+    <button class="bo" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In Touch</button>
+  </div>
+  <div class="hero-chips">
+    <span class="chip" style="border-color:rgba(127,119,221,.3);color:#AFA9EC;background:rgba(127,119,221,.1)">🐍 Python</span>
+    <span class="chip" style="border-color:rgba(29,158,117,.3);color:#5DCAA5;background:rgba(29,158,117,.1)">📊 Power BI</span>
+    <span class="chip" style="border-color:rgba(239,159,39,.3);color:#FAC775;background:rgba(239,159,39,.1)">🤖 Machine Learning</span>
+    <span class="chip" style="border-color:rgba(55,138,221,.3);color:#85B7EB;background:rgba(55,138,221,.1)">☁️ Cloud</span>
+    <span class="chip" style="border-color:rgba(212,83,126,.3);color:#ED93B1;background:rgba(212,83,126,.1)">🔐 Cybersecurity</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sl">About Me</div>
+  <h2 class="st">Who I <span class="g">Am</span></h2>
+  <div class="about-grid">
+    <div>
+      <div class="avatar-box">
+        <div class="av-circle">KH</div>
+        <div class="av-name">Kavya H V</div>
+        <div class="av-title">MCA Student | Data Analytics<br>AI/ML Enthusiast | Software Developer</div>
+        <div class="av-contact">
+          <div class="av-row">📧 kediga58@gmail.com</div>
+          <div class="av-row">📞 9632467238</div>
+          <div class="av-row">📍 Bengaluru, Karnataka</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="scard"><div class="snum">8.4</div><div class="slbl">MCA CGPA / 10</div></div>
+        <div class="scard"><div class="snum">4+</div><div class="slbl">Projects Built</div></div>
+        <div class="scard"><div class="snum">6+</div><div class="slbl">Certifications</div></div>
+        <div class="scard"><div class="snum">73%</div><div class="slbl">BCA Aggregate</div></div>
+      </div>
+    </div>
+    <div>
+      <p class="about-text" style="margin-bottom:1rem">I'm a motivated and detail-oriented MCA student at <strong style="color:var(--text)">Atria Institute of Technology, Bengaluru</strong>, specialising in Data Analytics, Machine Learning, and Cloud Technologies.</p>
+      <p class="about-text" style="margin-bottom:1rem">With hands-on experience in Python, Java, Power BI, and ML frameworks, I'm passionate about deriving actionable insights from complex datasets and building intelligent systems that make a difference.</p>
+      <p class="about-text" style="margin-bottom:1.5rem">I actively engage in research paper writing, technical seminars, and real-world project development — always eager to grow, collaborate, and contribute meaningfully to data-driven teams.</p>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem">
+        <div style="font-size:.78rem;color:var(--muted);margin-bottom:.5rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase">Career Objective</div>
+        <p style="font-size:.85rem;color:var(--muted);line-height:1.7;font-style:italic">"Seeking an opportunity to apply technical and analytical skills in a professional environment while continuing to grow and contribute meaningfully."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sl">Skills</div>
+  <h2 class="st">My <span class="g">Tech Stack</span></h2>
+  <p class="sd">A blend of data science, ML engineering, and full-stack analytics capabilities.</p>
+  <div class="skills-grid">
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(127,119,221,.15)">🐍</div>
+      <div class="sk-name">Programming</div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">R</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(29,158,117,.15)">📊</div>
+      <div class="sk-name">Data & BI Tools</div>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">Excel (Adv.)</span><span class="tag">DAX</span><span class="tag">Power Query</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(239,159,39,.15)">🤖</div>
+      <div class="sk-name">Machine Learning / AI</div>
+      <div class="tags"><span class="tag">ANN</span><span class="tag">Scikit-learn</span><span class="tag">Predictive Modelling</span><span class="tag">Regression</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(212,83,126,.15)">🔐</div>
+      <div class="sk-name">Cybersecurity</div>
+      <div class="tags"><span class="tag">Threat Detection</span><span class="tag">Anomaly Detection</span><span class="tag">Event Profiling</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(55,138,221,.15)">☁️</div>
+      <div class="sk-name">Cloud & Platforms</div>
+      <div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">Jupyter</span><span class="tag">TensorFlow</span><span class="tag">Keras</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(99,153,34,.15)">📚</div>
+      <div class="sk-name">Libraries</div>
+      <div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Scikit-learn</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(216,90,48,.15)">🗄️</div>
+      <div class="sk-name">Databases</div>
+      <div class="tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span></div>
+    </div>
+    <div class="sk-card">
+      <div class="sk-icon" style="background:rgba(127,119,221,.15)">💡</div>
+      <div class="sk-name">Soft Skills</div>
+      <div class="tags"><span class="tag">Analytical Thinking</span><span class="tag">Problem Solving</span><span class="tag">Team Collaboration</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sl">Projects</div>
+  <h2 class="st">Featured <span class="g">Work</span></h2>
+  <p class="sd">Real-world data science and AI projects I've designed and built.</p>
+  <div class="proj-grid">
+    <div class="pcard">
+      <div class="pthumb" style="background:linear-gradient(135deg,#0f0f2a,#1e1860)">🔐</div>
+      <div class="pbody">
+        <div class="pdomain">CYBERSECURITY DOMAIN</div>
+        <div class="ptitle">Cyber Threat Detection via ANN</div>
+        <div class="pdesc">Designed and trained an ANN model to detect and classify cyber threats by analysing system event profiles and user behaviour. Achieved high detection accuracy with reduced false-positive rates for real-time identification.</div>
+        <div class="ptags">
+          <span class="ptag" style="background:rgba(127,119,221,.15);color:#AFA9EC">Python</span>
+          <span class="ptag" style="background:rgba(29,158,117,.15);color:#5DCAA5">TensorFlow</span>
+          <span class="ptag" style="background:rgba(55,138,221,.15);color:#85B7EB">Keras</span>
+          <span class="ptag" style="background:rgba(239,159,39,.15);color:#FAC775">Scikit-learn</span>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pthumb" style="background:linear-gradient(135deg,#0d1f2a,#0a3050)">📈</div>
+      <div class="pbody">
+        <div class="pdomain">DATA ANALYTICS DOMAIN</div>
+        <div class="ptitle">Meta Ad Performance Dashboard</div>
+        <div class="pdesc">Built an interactive Power BI dashboard to monitor Meta advertising campaign performance across KPIs including CTR trends, audience reach, cost-per-click breakdown, and ROI comparisons.</div>
+        <div class="ptags">
+          <span class="ptag" style="background:rgba(55,138,221,.15);color:#85B7EB">Power BI</span>
+          <span class="ptag" style="background:rgba(127,119,221,.15);color:#AFA9EC">DAX</span>
+          <span class="ptag" style="background:rgba(29,158,117,.15);color:#5DCAA5">Power Query</span>
+          <span class="ptag" style="background:rgba(239,159,39,.15);color:#FAC775">Excel</span>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pthumb" style="background:linear-gradient(135deg,#0d2010,#0f3a18)">🛒</div>
+      <div class="pbody">
+        <div class="pdomain">DATA ANALYTICS DOMAIN</div>
+        <div class="ptitle">Retail Sales Forecasting Dashboard</div>
+        <div class="pdesc">Predictive analytics solution for retail sales using ARIMA and regression-based time-series models. Interactive dashboard showing forecasted demand, stock alerts, and product-wise performance.</div>
+        <div class="ptags">
+          <span class="ptag" style="background:rgba(127,119,221,.15);color:#AFA9EC">Python</span>
+          <span class="ptag" style="background:rgba(55,138,221,.15);color:#85B7EB">Power BI</span>
+          <span class="ptag" style="background:rgba(29,158,117,.15);color:#5DCAA5">Pandas</span>
+          <span class="ptag" style="background:rgba(239,159,39,.15);color:#FAC775">ARIMA</span>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <div class="pthumb" style="background:linear-gradient(135deg,#1e0d1a,#3a0d28)">🔬</div>
+      <div class="pbody">
+        <div class="pdomain">RESEARCH · DATA ANALYTICS</div>
+        <div class="ptitle">E-Commerce Analytics – Research Paper</div>
+        <div class="pdesc">Comprehensive analytical study on e-commerce consumer behaviour, recommendation systems, fraud detection, and sales forecasting. Authored a structured research paper presented at Atria Institute of Technology.</div>
+        <div class="ptags">
+          <span class="ptag" style="background:rgba(212,83,126,.15);color:#ED93B1">Research</span>
+          <span class="ptag" style="background:rgba(127,119,221,.15);color:#AFA9EC">Python</span>
+          <span class="ptag" style="background:rgba(55,138,221,.15);color:#85B7EB">Power BI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+  <div class="sl">Experience & Education</div>
+  <h2 class="st">My <span class="g">Journey</span></h2>
+  <p class="sd">Where I've worked and studied so far.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-hd">
+          <div class="tl-role">Data Analytics Intern</div>
+          <div class="tl-period">2024</div>
+        </div>
+        <div class="tl-org">🏢 Industry Internship · Bengaluru, India</div>
+        <div class="tl-desc">Worked on real-world datasets to extract actionable business insights using Python and Power BI. Performed data cleaning, EDA, and developed visual dashboards for business stakeholders. Collaborated in a team to deliver data-driven solutions aligned with organisational objectives.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-hd">
+          <div class="tl-role">Master of Computer Applications (MCA)</div>
+          <div class="tl-period">2024 – 2026</div>
+        </div>
+        <div class="tl-org">🎓 Atria Institute of Technology, Bengaluru · CGPA: 8.4 / 10 (84%)</div>
+        <div class="tl-desc">Specialisation in Data Analytics, Machine Learning, and Cloud Technologies. Actively engaged in research paper writing, technical seminars, and project development in AI/ML.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-hd">
+          <div class="tl-role">Bachelor of Computer Applications (BCA)</div>
+          <div class="tl-period">2021 – 2024</div>
+        </div>
+        <div class="tl-org">🎓 Vedavathi Govt. First Grade College, Bengaluru · Aggregate: 73%</div>
+        <div class="tl-desc">Core computer science subjects including OOP, DBMS, Networking, and Web Technologies. Final-year project focused on data-driven application development.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="sl">Certifications</div>
+  <h2 class="st">Credentials & <span class="g">Courses</span></h2>
+  <p class="sd">Professional certifications from top platforms and institutions.</p>
+  <div class="certs-grid">
+    <div class="cert">
+      <div class="cert-icon">🏛️</div>
+      <div><div class="cert-name">R Programming</div><div class="cert-org">IIT Bombay (NPTEL / Spoken Tutorial)</div></div>
+    </div>
+    <div class="cert">
+      <div class="cert-icon">☁️</div>
+      <div><div class="cert-name">Cloud Computing</div><div class="cert-org">MOOC Certification Course</div></div>
+    </div>
+    <div class="cert">
+      <div class="cert-icon">📊</div>
+      <div><div class="cert-name">Power BI for Beginners</div><div class="cert-org">Simplilearn</div></div>
+    </div>
+    <div class="cert">
+      <div class="cert-icon">🤖</div>
+      <div><div class="cert-name">AI in the Real World</div><div class="cert-org">upGrad</div></div>
+    </div>
+    <div class="cert">
+      <div class="cert-icon">🐍</div>
+      <div><div class="cert-name">Python for Data Science</div><div class="cert-org">Infosys Springboard</div></div>
+    </div>
+    <div class="cert">
+      <div class="cert-icon">☕</div>
+      <div><div class="cert-name">Java Training</div><div class="cert-org">IIT Bombay (NPTEL / Spoken Tutorial)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sl">Contact</div>
+  <h2 class="st" style="text-align:center">Let's <span class="g">Connect</span></h2>
+  <p class="sd" style="text-align:center;margin-left:auto;margin-right:auto">Open to internships, collaborations, and full-time opportunities in Data Science & AI/ML.</p>
+  <div class="cbox">
+    <div class="cglow"></div>
+    <div class="form-row">
+      <div class="fg"><label>First Name</label><input type="text" placeholder="John"></div>
+      <div class="fg"><label>Last Name</label><input type="text" placeholder="Doe"></div>
+    </div>
+    <div class="fg"><label>Email</label><input type="email" placeholder="john@example.com"></div>
+    <div class="fg"><label>Subject</label><input type="text" placeholder="Internship / Collaboration / Project"></div>
+    <div class="fg"><label>Message</label><textarea placeholder="Tell me about your project or opportunity..."></textarea></div>
+    <button class="bp" style="width:100%">Send Message ✉️</button>
+    <div class="socials">
+      <a class="sbtn" href="https://www.linkedin.com/in/kavya-hv-b14633309" target="_blank">🔗 LinkedIn</a>
+      <button class="sbtn">📧 kediga58@gmail.com</button>
+      <button class="sbtn">📞 9632467238</button>
+      <a href="C:\Users\Kavya\Downloads\Kavya HV_Resume.pdf">
+  📄 Download Resume
+</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built with ❤️ by <span style="color:var(--purple)">Kavya H V</span> · 2026 · Bengaluru, Karnataka</p>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  });
+});
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}
+  });
+},{threshold:0.1});
+document.querySelectorAll('.pcard,.sk-card,.tl-card,.scard,.cert').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(22px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
